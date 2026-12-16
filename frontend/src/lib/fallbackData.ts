@@ -5,15 +5,15 @@ import { PortfolioResponse } from "./types";
 export const fallbackPortfolioData: PortfolioResponse = {
   about: {
     paragraphs: [
-      "I'm a Software Engineer at **Brain Station 23** in Dhaka. At **Astha IT**, I built backend systems on **ASP.NET Core** — from AI-integrated document pipelines to production dashboards used by real business clients. I care about clean architecture, pragmatic design patterns, and shipping code that's easy for the next engineer to extend.",
-      "Before this, I spent years sharpening problem-solving fundamentals through competitive programming — **2200+ problems solved** across Codeforces, CodeChef, LeetCode, SPOJ and HackerRank, and multiple national-level ICPC/IUPC contests. That background shapes how I approach engineering: reduce a messy problem to its core, then build the simplest correct solution.",
+      "I'm a Software Engineer at **Brain Station 23** in Dhaka. At **Astha IT**, I built **ASP.NET Core** backends and full-stack features — from AI-integrated document pipelines and a guided project wizard to production dashboards used by real business clients. I care about clean architecture, pragmatic design patterns, and shipping code that's easy for the next engineer to extend.",
+      "Before my career in industry, I spent years sharpening problem-solving fundamentals through competitive programming — **2200+ problems solved** across Codeforces (**Expert**), CodeChef, LeetCode, SPOJ and HackerRank, and multiple national-level ICPC/IUPC contests. That background shapes how I approach engineering: reduce a messy problem to its core, then build the simplest correct solution.",
       "I graduated with a **BSc in Computer Science & Engineering** from Jagannath University in 2024.",
     ],
     stats: [
       { value: "2200+", label: "Problems Solved" },
       { value: "10+", label: "National Contests" },
-      { value: "5", label: "Production Projects" },
-      { value: "1645", label: "Codeforces Max Rating" },
+      { value: "4", label: "Production Projects" },
+      { value: "1645", label: "Codeforces Max Rating (Expert)" },
     ],
   },
   experience: [
