@@ -60,6 +60,7 @@ export default function Experience({ entries }: { entries: ExperienceEntry[] }) 
                 </span>
               )}
 
+              {entry.projects.length > 0 && (
               <TimelineRail dashed className="mt-2 pl-5 sm:pl-6">
                 {entry.projects.map((project, pi) => (
                   <Reveal
@@ -89,6 +90,7 @@ export default function Experience({ entries }: { entries: ExperienceEntry[] }) 
                   </Reveal>
                 ))}
               </TimelineRail>
+              )}
             </Reveal>
           ))}
         </TimelineRail>

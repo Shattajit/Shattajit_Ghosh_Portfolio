@@ -7,10 +7,17 @@ public static class ExperienceData
     public static List<ExperienceEntry> GetAll() => new()
     {
         new(
-            Role: "Software Engineer Level-1",
+            Role: "Software Engineer 1",
+            Organization: "Brain Station 23",
+            OrganizationUrl: "https://brainstation-23.com",
+            Period: "Jan 2027 — Present",
+            Badge: null,
+            Projects: new List<ProjectHighlight>()),
+        new(
+            Role: "Software Engineer 1",
             Organization: "Astha IT",
             OrganizationUrl: "https://asthait.com",
-            Period: "Sep 2025 — Present",
+            Period: "Sep 2025 — Dec 2026",
             Badge: "Q1 \"Game Changer\" Award — top-performing engineer of the quarter",
             Projects: new List<ProjectHighlight>
             {
@@ -40,6 +47,7 @@ public static class ExperienceData
                         "**File processing:** refactored uploads to support multi-sheet Excel and CSV with header validation, cancellation tokens, and template download; built upload/download endpoints and **scheduled report generation** with Hangfire.",
                         "**GraphQL:** optimized resolvers for multi-SBU queries and implemented services for all **8 business clusters (25 SBUs)** with extended ledger update logic.",
                         "**Security fixes:** closed a SQL-injection vulnerability in the shared Dapper repository, and fixed multi-device logout by moving from one per-user token column to a one-to-many **refresh-token table**, so each device has its own revocable session.",
+                        "**Testing flexibility:** added manual data import and query handling that supports both mock and real data.",
                         "**Admin:** added admin password management and permission-cache invalidation on role changes."
                     }),
                 new(
@@ -47,7 +55,7 @@ public static class ExperienceData
                     Stack: "ASP.NET Core MVC · Microservices · Bitbucket Pipelines · SonarQube · Production",
                     Bullets: new List<string>
                     {
-                        "**Leadership:** led technical decisions and coordinated delivery across the team.",
+                        "**Leadership:** led technical decisions, conducted code reviews, mentored junior engineers, and collaborated with cross-functional teams to ensure timely and quality releases.",
                         "**Release process:** used Jira, Bitbucket pull-request workflows, and CI/CD pipelines to ship through UAT and production; added AI pull-request reviewer/approver agents and SonarQube analysis for staging.",
                         "**Pickup ordering:** showed only available time slots and blocked browsing and cart once a distribution day hit capacity, with an **admin-editable notice** replacing a confusing checkout-time failure.",
                         "**Invoice reports:** built a date-range report that prints all dry-goods orders together, and composition-based filtering that splits orders into independent PDF batches (tagged-only vs. standard), removing manual staff sorting across **200–500 orders per distribution day**.",
