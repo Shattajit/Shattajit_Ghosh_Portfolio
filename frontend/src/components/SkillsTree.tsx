@@ -16,9 +16,43 @@ const BRANCH_MARGIN = 30; // clearance kept between root and the widest box's le
 const ITEM_PITCH = 28;
 const GROUP_GAP = 70; // wide separation between categories so one branch's lines never crowd another's box
 const MARGIN_Y = 14;
+const MAX_BRANCH_MARGIN = 280; // upper bound when pushing the boxes right to clear crossing lines
+const MARGIN_STEP = 6;
+const BOX_HALF_HEIGHT = 15; // approximate half-height of a category box
+const CROSS_CLEARANCE = 10; // how far a trunk line must stay from another category's box
 
 function dist(a: Point, b: Point) {
   return Math.hypot(b.x - a.x, b.y - a.y);
+}
+
+// True when no category's trunk line (root -> its box) passes through any
+// other category's box. A wide box in the middle would otherwise sit right
+// on the path of a line running to a narrower box above or below it.
+function trunksAvoidBoxes(
+  branchX: number,
+  widths: number[],
+  branchYs: number[],
+  rootY: number
+): boolean {
+  const STEPS = 100;
+  for (let g = 0; g < widths.length; g++) {
+    const endX = branchX - widths[g];
+    const endY = branchYs[g];
+    for (let h = 0; h < widths.length; h++) {
+      if (h === g) continue;
+      const left = branchX - widths[h] - CROSS_CLEARANCE;
+      const right = branchX + CROSS_CLEARANCE;
+      const top = branchYs[h] - BOX_HALF_HEIGHT - CROSS_CLEARANCE;
+      const bottom = branchYs[h] + BOX_HALF_HEIGHT + CROSS_CLEARANCE;
+      for (let s = 0; s <= STEPS; s++) {
+        const t = s / STEPS;
+        const x = ROOT_X + (endX - ROOT_X) * t;
+        const y = rootY + (endY - rootY) * t;
+        if (x >= left && x <= right && y >= top && y <= bottom) return false;
+      }
+    }
+  }
+  return true;
 }
 
 export default function SkillsTree({ categories }: { categories: SkillCategory[] }) {
@@ -29,9 +63,32 @@ export default function SkillsTree({ categories }: { categories: SkillCategory[]
   // category box + a fixed clearance, so a long label like "Frameworks &
   // Technologies" can never push a box into negative x and get clipped —
   // it just pushes BRANCH_X (and everything to its right) out instead.
-  const branchX = boxWidths && boxWidths.length > 0
-    ? Math.max(...boxWidths) + BRANCH_MARGIN
-    : BRANCH_X_FALLBACK;
+  //
+  // On top of that, the boxes are pushed further right, only as far as
+  // needed, until no category's line to the root runs through another
+  // category's box (e.g. the wide middle box sitting on the line to a
+  // narrower box above it).
+  const rows = useMemo(() => {
+    let cursorY = MARGIN_Y;
+    return categories.map((cat) => {
+      const top = cursorY;
+      const ys = cat.items.map((_, i) => top + i * ITEM_PITCH + ITEM_PITCH / 2);
+      cursorY = top + cat.items.length * ITEM_PITCH + GROUP_GAP;
+      return { branchY: (ys[0] + ys[ys.length - 1]) / 2, lastY: ys[ys.length - 1] };
+    });
+  }, [categories]);
+
+  const branchX = useMemo(() => {
+    if (!boxWidths || boxWidths.length === 0 || rows.length === 0) return BRANCH_X_FALLBACK;
+    const widest = Math.max(...boxWidths);
+    const rootY = (rows[rows.length - 1].lastY + ITEM_PITCH / 2 + MARGIN_Y) / 2;
+    const branchYs = rows.map((r) => r.branchY);
+    for (let margin = BRANCH_MARGIN; margin <= MAX_BRANCH_MARGIN; margin += MARGIN_STEP) {
+      const bx = widest + margin;
+      if (trunksAvoidBoxes(bx, boxWidths, branchYs, rootY)) return bx;
+    }
+    return widest + MAX_BRANCH_MARGIN;
+  }, [boxWidths, rows]);
   const nodeX = branchX + FAN_LENGTH;
 
   const groups: TreeGroup[] = useMemo(() => {
