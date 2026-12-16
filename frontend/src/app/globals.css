@@ -320,12 +320,16 @@ body {
   animation-delay: 1.8s;
 }
 
+/* The box stays dim until the line's color reaches it (the line fills in
+   ~1.8s, which is this animation's delay), then lights up, and dims again
+   as the line fades — same rhythm as the skill dots. With reduced motion the
+   animation is off and the box simply stays lit (the base style above). */
 @keyframes tree-box-glow {
-  0% { box-shadow: 0 0 4px var(--accent); }
-  6% { box-shadow: 0 0 7px var(--accent); }
-  79% { box-shadow: 0 0 6px var(--accent); }
-  90% { box-shadow: 0 0 4px var(--accent); }
-  100% { box-shadow: 0 0 4px var(--accent); }
+  0% { border-color: var(--border); color: var(--text-dim); box-shadow: none; }
+  6% { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 7px var(--accent); }
+  79% { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 6px var(--accent); }
+  90% { border-color: var(--border); color: var(--text-dim); box-shadow: none; }
+  100% { border-color: var(--border); color: var(--text-dim); box-shadow: none; }
 }
 
 .tree-leaf-dot {
