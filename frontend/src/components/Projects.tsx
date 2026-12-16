@@ -7,6 +7,7 @@ import TimelineDot from "./TimelineDot";
 import TimelineRail from "./TimelineRail";
 
 const ICONS: Record<string, string> = {
+  "API Gateway & Distributed Rate Limiter": "🚦",
   Omnitrix: "🛒",
   "Smart Attendance System": "📷",
 };

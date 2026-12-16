@@ -49,6 +49,13 @@ export type EducationEntry = {
   coursework: string;
 };
 
+export type Certification = {
+  name: string;
+  issuer: string;
+  url: string | null;
+  status: string | null;
+};
+
 export type PortfolioResponse = {
   about: AboutInfo;
   experience: ExperienceEntry[];
@@ -56,6 +63,8 @@ export type PortfolioResponse = {
   skills: SkillCategory[];
   achievements: Achievement[];
   competitiveStats: Stat[];
+  // Optional so the site still renders if the deployed API predates this field.
+  certifications?: Certification[];
   education: EducationEntry[];
 };
 

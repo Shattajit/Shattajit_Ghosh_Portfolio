@@ -7,6 +7,12 @@ public static class ProjectsData
     public static List<PersonalProject> GetAll() => new()
     {
         new(
+            Title: "API Gateway & Distributed Rate Limiter",
+            Subtitle: "YARP gateway with Redis-backed rate limiting",
+            Description: "ASP.NET Core + YARP gateway with two interchangeable Redis-backed rate limiters (sliding window and token bucket) via the Strategy pattern, Polly retry/circuit-breaker resilience, and a live Next.js dashboard. Two gateway replicas share one Redis to prove the limiting is truly distributed.",
+            Technologies: new List<string> { "ASP.NET Core", "YARP", "Redis", "Polly", "Next.js", "Docker", "OpenTelemetry" },
+            RepoUrl: "https://github.com/Shattajit/API-Gateway-Distributed-Rate-Limiter"),
+        new(
             Title: "Omnitrix",
             Subtitle: "MERN Stack E-commerce System",
             Description: "Full e-commerce platform with product browsing, cart management, and order processing.",

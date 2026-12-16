@@ -11,12 +11,33 @@ const LINKS = [
   { href: "#projects", label: "Projects" },
   { href: "#skills", label: "Skills" },
   { href: "#achievements", label: "Achievements" },
+  { href: "#certifications", label: "Certifications" },
   { href: "#contact", label: "Contact" },
 ];
+
+const BANNER_KEY = "working-on-banner-dismissed-v1";
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [bannerOpen, setBannerOpen] = useState(true);
+
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem(BANNER_KEY) === "1") setBannerOpen(false);
+    } catch {
+      // storage unavailable (private mode etc.) — just show the banner
+    }
+  }, []);
+
+  const dismissBanner = () => {
+    setBannerOpen(false);
+    try {
+      window.localStorage.setItem(BANNER_KEY, "1");
+    } catch {
+      // ignore
+    }
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -33,6 +54,40 @@ export default function Nav() {
           : "bg-bg/60 border-b border-transparent"
       }`}
     >
+      {bannerOpen && (
+        <div className="border-b border-accent/20 bg-accent/10">
+          <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-6 py-2 text-xs sm:text-[0.82rem]">
+            <p className="text-text-dim">
+              <span className="mr-2" aria-hidden>
+                🔥
+              </span>
+              <strong className="text-accent">Currently working on:</strong>{" "}
+              preparing for{" "}
+              <a
+                href="#certifications"
+                className="text-text underline decoration-accent/50 underline-offset-2 hover:text-accent"
+              >
+                AWS Solutions Architect – Associate
+              </a>{" "}
+              (exam Feb 2027) · just shipped{" "}
+              <a
+                href="#projects"
+                className="text-text underline decoration-accent/50 underline-offset-2 hover:text-accent"
+              >
+                API Gateway &amp; Distributed Rate Limiter
+              </a>
+            </p>
+            <button
+              type="button"
+              aria-label="Dismiss announcement"
+              onClick={dismissBanner}
+              className="shrink-0 rounded px-1.5 text-base leading-none text-text-faint transition-colors hover:text-text"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+      )}
       <div className="mx-auto flex h-[68px] max-w-5xl items-center justify-between px-6">
         <Link
           href="#home"

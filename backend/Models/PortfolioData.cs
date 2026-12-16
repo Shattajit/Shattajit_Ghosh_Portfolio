@@ -31,6 +31,12 @@ public record EducationEntry(
     string Period,
     string Coursework);
 
+public record Certification(
+    string Name,
+    string Issuer,
+    string? Url,
+    string? Status);
+
 public record PortfolioResponse(
     AboutInfo About,
     List<ExperienceEntry> Experience,
@@ -38,4 +44,5 @@ public record PortfolioResponse(
     List<SkillCategory> Skills,
     List<Achievement> Achievements,
     List<Stat> CompetitiveStats,
+    List<Certification> Certifications,
     List<EducationEntry> Education);

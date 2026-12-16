@@ -14,5 +14,6 @@ public static class PortfolioDataProvider
         Skills: SkillsData.GetAll(),
         Achievements: AchievementsData.GetAll(),
         CompetitiveStats: AchievementsData.GetStats(),
+        Certifications: CertificationsData.GetAll(),
         Education: EducationData.GetAll());
 }

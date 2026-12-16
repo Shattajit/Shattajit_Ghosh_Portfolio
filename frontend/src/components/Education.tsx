@@ -3,10 +3,10 @@ import Reveal from "./Reveal";
 
 export default function Education({ entries }: { entries: EducationEntry[] }) {
   return (
-    <section id="education" className="section-py bg-bg-alt">
+    <section id="education" className="section-py bg-bg">
       <div className="mx-auto max-w-5xl px-6">
         <Reveal>
-          <p className="section-tag">06 · Education</p>
+          <p className="section-tag">07 · Education</p>
           <h2 className="section-title">Academic Background</h2>
         </Reveal>
 

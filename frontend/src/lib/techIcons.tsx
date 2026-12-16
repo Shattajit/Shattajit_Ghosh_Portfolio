@@ -16,6 +16,10 @@ import {
   SiGit,
   SiLinux,
   SiNextdotjs,
+  SiRedis,
+  SiJira,
+  SiBitbucket,
+  SiJsonwebtokens,
 } from "react-icons/si";
 import { BsOpenai } from "react-icons/bs";
 import { DiJava } from "react-icons/di";
@@ -47,6 +51,10 @@ const TECH_ICONS: TechIconEntry[] = [
   { keywords: ["java"], Icon: DiJava, color: "#EA2D2E" },
   { keywords: ["git"], Icon: SiGit, color: "#F05032" },
   { keywords: ["linux"], Icon: SiLinux, color: "#FCC624" },
+  { keywords: ["redis"], Icon: SiRedis, color: "#DC382D" },
+  { keywords: ["jira"], Icon: SiJira, color: "#2684FF" },
+  { keywords: ["bitbucket"], Icon: SiBitbucket, color: "#2684FF" },
+  { keywords: ["jwt"], Icon: SiJsonwebtokens, color: "#D63AFF" },
 ];
 
 // No official/recognizable logo for these (REST API, Dapper, EF Core,
