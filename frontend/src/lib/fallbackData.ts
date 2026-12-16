@@ -5,7 +5,7 @@ import { PortfolioResponse } from "./types";
 export const fallbackPortfolioData: PortfolioResponse = {
   about: {
     paragraphs: [
-      "I'm a Software Engineer at **Astha IT** in Dhaka, where I build backend systems on **ASP.NET Core** — from AI-integrated document pipelines to production dashboards used by real business clients. I care about clean architecture, pragmatic design patterns, and shipping code that's easy for the next engineer to extend.",
+      "I'm a Software Engineer at **Brain Station 23** in Dhaka. At **Astha IT**, I built backend systems on **ASP.NET Core** — from AI-integrated document pipelines to production dashboards used by real business clients. I care about clean architecture, pragmatic design patterns, and shipping code that's easy for the next engineer to extend.",
       "Before this, I spent years sharpening problem-solving fundamentals through competitive programming — **2200+ problems solved** across Codeforces, CodeChef, LeetCode, SPOJ and HackerRank, and multiple national-level ICPC/IUPC contests. That background shapes how I approach engineering: reduce a messy problem to its core, then build the simplest correct solution.",
       "I graduated with a **BSc in Computer Science & Engineering** from Jagannath University in 2024.",
     ],

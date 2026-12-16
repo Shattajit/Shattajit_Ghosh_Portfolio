@@ -90,7 +90,7 @@ export default function Hero() {
           <p className="mt-6 max-w-xl text-[1.05rem] text-text-dim">
             Full Stack Software Engineer building scalable APIs, clean
             architectures, and AI-integrated systems. Currently engineering at{" "}
-            <strong className="text-text">Astha IT</strong>, Dhaka.
+            <strong className="text-text">Brain Station 23</strong>, Dhaka.
           </p>
           <div className="mt-9 flex flex-wrap gap-4">
             <a
