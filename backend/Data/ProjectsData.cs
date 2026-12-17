@@ -13,6 +13,12 @@ public static class ProjectsData
             Technologies: new List<string> { "ASP.NET Core", "YARP", "Redis", "Polly", "Next.js", "Docker", "OpenTelemetry" },
             RepoUrl: "https://github.com/Shattajit/API-Gateway-Distributed-Rate-Limiter"),
         new(
+            Title: "Notebook.AI",
+            Subtitle: "Private RAG Research Notebook",
+            Description: "Answers questions only from your own uploaded documents, with citations that open the exact page or passage. Hybrid retrieval, streaming chat, and a pipeline inspector that shows how each answer is built.",
+            Technologies: new List<string> { "Python", "FastAPI", "Next.js", "TypeScript", "PostgreSQL", "Docker" },
+            RepoUrl: "https://github.com/Shattajit/Notebook.AI"),
+        new(
             Title: "Omnitrix",
             Subtitle: "MERN Stack E-commerce System",
             Description: "Full e-commerce platform with product browsing, cart management, and order processing.",

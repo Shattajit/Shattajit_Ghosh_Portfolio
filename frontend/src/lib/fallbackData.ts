@@ -113,6 +113,14 @@ export const fallbackPortfolioData: PortfolioResponse = {
       repoUrl: "https://github.com/Shattajit/API-Gateway-Distributed-Rate-Limiter",
     },
     {
+      title: "Notebook.AI",
+      subtitle: "Private RAG Research Notebook",
+      description:
+        "Answers questions only from your own uploaded documents, with citations that open the exact page or passage. Hybrid retrieval, streaming chat, and a pipeline inspector that shows how each answer is built.",
+      technologies: ["Python", "FastAPI", "Next.js", "TypeScript", "PostgreSQL", "Docker"],
+      repoUrl: "https://github.com/Shattajit/Notebook.AI",
+    },
+    {
       title: "Omnitrix",
       subtitle: "MERN Stack E-commerce System",
       description:

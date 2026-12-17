@@ -8,6 +8,7 @@ import TimelineRail from "./TimelineRail";
 
 const ICONS: Record<string, string> = {
   "API Gateway & Distributed Rate Limiter": "🚦",
+  "Notebook.AI": "📓",
   Omnitrix: "🛒",
   "Smart Attendance System": "📷",
 };
