@@ -6,7 +6,7 @@ public static class SkillsData
 {
     public static List<SkillCategory> GetAll() => new()
     {
-        new("Languages", new List<string> { "C#", "C++", "JavaScript", "TypeScript", "Java (Basic)" }),
+        new("Languages", new List<string> { "C#", "Python", "C++", "JavaScript", "TypeScript", "Java (Basic)" }),
         new("Frameworks & Technologies", new List<string>
         {
             "ASP.NET Core", "EF Core", "Dapper", "MediatR", "Hangfire", "Node.js", "Express.js",
