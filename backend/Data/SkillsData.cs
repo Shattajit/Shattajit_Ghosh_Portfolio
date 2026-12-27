@@ -10,7 +10,7 @@ public static class SkillsData
         new("Frameworks & Technologies", new List<string>
         {
             "ASP.NET Core", "EF Core", "Dapper", "MediatR", "Hangfire", "Node.js", "Express.js",
-            "React.js", "Next.js", "GraphQL", "Microservices", "Clean Architecture",
+            "React.js", "Next.js", "FastAPI", "GraphQL", "Microservices", "Clean Architecture",
             "Git", "Linux", "Docker"
         }),
         new("Databases", new List<string> { "PostgreSQL", "MySQL", "MongoDB", "Redis" }),
